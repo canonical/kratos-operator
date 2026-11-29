@@ -28,7 +28,7 @@ on:
 jobs:
   deploy:
     name: Deploy Charm to ${{ inputs.model }}
-    uses: canonical/identity-team/.github/workflows/charm-deploy.yaml@e710e7f451e62c37e7038d45b6c3bfa7dbfb28c0 # v1.20.0
+    uses: canonical/identity-team/.github/workflows/charm-deploy.yaml@757289bb4cb3ca639bbc49945b07749a6432c4a0 # v1.20.1
     with:
       model: ${{ inputs.model }}
       revision: ${{ inputs.revision }}

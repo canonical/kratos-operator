@@ -43,7 +43,7 @@ jobs:
     name: Release any bumped library
     needs: filter
     if: needs.filter.outputs.run-release == 'true'
-    uses: canonical/identity-team/.github/workflows/charm-libs-release.yaml@e710e7f451e62c37e7038d45b6c3bfa7dbfb28c0 # v1.20.0
+    uses: canonical/identity-team/.github/workflows/charm-libs-release.yaml@757289bb4cb3ca639bbc49945b07749a6432c4a0 # v1.20.1
     secrets:
       CHARMCRAFT_CREDENTIALS: ${{ secrets.CHARMCRAFT_CREDENTIALS }}
       PAT_TOKEN: ${{ secrets.PAT_TOKEN }}
