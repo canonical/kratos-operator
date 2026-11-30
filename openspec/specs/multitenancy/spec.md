@@ -40,6 +40,11 @@ The charm SHALL apply a change of the flag in the hook that brings the change. F
 - **AND** the options of the charm fit multitenancy
 - **THEN** the charm applies the settings for multitenancy in the `relation-changed` hook
 
+#### Scenario: The login UI turns the flag off
+- **WHEN** the flag is `true` and the charm of the login UI publishes `byosso_enabled` as `false`
+- **THEN** multitenancy is off in the `relation-changed` hook
+- **AND** the charm plans the services from its options in that hook
+
 #### Scenario: The operator removes the relation with the login UI
 - **WHEN** the flag is `true` and the operator removes the `ui-endpoint-info` relation
 - **THEN** multitenancy is off in the `relation-broken` hook
@@ -77,6 +82,10 @@ Because the charm enables the 2 methods, the `feature_flags` that the leader pub
 - **WHEN** multitenancy is on and `enforce_mfa` is off
 - **THEN** the configuration file enables the methods `totp` and `lookup_secret`
 
+#### Scenario: The local identity provider is off
+- **WHEN** multitenancy is on and `enable_local_idp` is off
+- **THEN** the configuration file enables the methods `totp` and `lookup_secret`
+
 #### Scenario: The registration flow with a registration webhook
 - **WHEN** multitenancy is on and there is a registration webhook
 - **THEN** the registration flow has `login_hints: True`
@@ -105,10 +114,10 @@ The charm SHALL NOT block on the options that multitenancy needs while multitena
 - **AND** the hooks after an OIDC registration are in this order: the webhook, `session`
 
 ### Requirement: Multitenancy ignores the option that enforces MFA
-While multitenancy is on, the option `enforce_mfa` SHALL NOT change the configuration file or the environment of the services. The login UI then decides when a sign-in needs MFA. The leader SHALL continue to publish the value of the option as `mfa_enabled` in `kratos-info`.
+While multitenancy is on, the option `enforce_mfa` SHALL NOT change the configuration file or the environment of the services. The login UI then decides when a sign-in needs MFA. While the options fit multitenancy, the leader SHALL continue to publish the value of the option as `mfa_enabled` in `kratos-info`.
 
 #### Scenario: The operator changes the option
-- **WHEN** multitenancy is on and the operator changes `enforce_mfa`
+- **WHEN** multitenancy is on, the options fit it, and the operator changes `enforce_mfa`
 - **THEN** the configuration file and the environment of the services stay the same
 - **AND** `mfa_enabled` in `kratos-info` has the new value of the option
 

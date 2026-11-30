@@ -23,7 +23,7 @@ The charm SHALL set `selfservice.flows.settings.privileged_session_max_age` to `
 - **THEN** the settings flow in the configuration file has `privileged_session_max_age: 1h`
 
 ### Requirement: The charm publishes the age of a privileged session
-The leader SHALL publish the field `privileged_session_max_age` with the value `1h` in the application data of each `kratos-info` relation (interface `kratos_info`). The leader SHALL publish the field each time that it publishes the other fields of `kratos-info`, with multitenancy on or off. A unit that is not the leader publishes nothing.
+The leader SHALL publish the field `privileged_session_max_age` with the value `1h` in the application data of each `kratos-info` relation (interface `kratos_info`). The leader SHALL publish the field each time that it publishes the other fields of `kratos-info`, with multitenancy on or off. A unit that is not the leader SHALL NOT publish the field.
 
 The charm publishes the field also when it renders no settings flow. Kratos then uses its default, which is the same value.
 
