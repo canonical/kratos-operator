@@ -690,9 +690,9 @@ class TestConfigFile:
         urls = [h["config"]["url"] for h in oidc_hooks]
         assert urls == ["http://example.com/low", "http://example.com/high"]
 
-    def _multitenancy_sources(self, multitenancy: bool) -> tuple:
+    def _multitenancy_sources(self, multitenancy: bool, local_idp: bool = True) -> tuple:
         charm_config = CharmConfig({
-            "enable_local_idp": True,
+            "enable_local_idp": local_idp,
             "enforce_mfa": False,
             "enable_passwordless_login_method": False,
             "enable_oidc_webauthn_sequencing": False,
@@ -717,6 +717,13 @@ class TestConfigFile:
         assert registration["login_hints"] is True
         oidc_hooks = [h["hook"] for h in registration["after"]["oidc"]["hooks"]]
         assert oidc_hooks == ["web_hook", "show_verification_ui", "session"]
+
+    def test_multitenancy_without_local_idp(self) -> None:
+        cfg = ConfigFile.from_sources(*self._multitenancy_sources(True, local_idp=False))
+
+        methods = cfg.yaml_content["selfservice"]["methods"]
+        assert methods["totp"]["enabled"] is True
+        assert methods["lookup_secret"]["enabled"] is True
 
     def test_multitenancy_login_webhook(self) -> None:
         hooks = LoginWebhookData(configs=[self._make_login_hook_config("after")])
