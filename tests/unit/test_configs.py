@@ -718,6 +718,15 @@ class TestConfigFile:
         oidc_hooks = [h["hook"] for h in registration["after"]["oidc"]["hooks"]]
         assert oidc_hooks == ["web_hook", "show_verification_ui", "session"]
 
+    def test_multitenancy_login_webhook(self) -> None:
+        hooks = LoginWebhookData(configs=[self._make_login_hook_config("after")])
+
+        cfg = ConfigFile.from_sources(*self._multitenancy_sources(True), hooks)
+
+        after = cfg.yaml_content["selfservice"]["flows"]["login"]["after"]
+        assert [h["hook"] for h in after["totp"]["hooks"]] == ["web_hook"]
+        assert [h["hook"] for h in after["lookup_secret"]["hooks"]] == ["web_hook"]
+
     def test_without_multitenancy(self) -> None:
         cfg = ConfigFile.from_sources(*self._multitenancy_sources(False))
 
