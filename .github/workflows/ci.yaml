@@ -10,11 +10,13 @@ on:
      - "track/**"
      paths-ignore:
      - "terraform/**"
+     - "openspec/**"
    pull_request:
      branches:
      - "*"
      paths-ignore:
      - "terraform/**"
+     - "openspec/**"
 
 jobs:
   tests:
