@@ -9,7 +9,7 @@ readme = "README.md"
 license = {file = "LICENSE"}
 requires-python = ">=3.10"
 dependencies = [
-    "bcrypt==5.0.0",
+    "bcrypt==5.1.0",
     "cosl==1.12.1",
     "ops==3.10.0",
     "dacite",
