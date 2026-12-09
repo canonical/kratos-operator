@@ -20,5 +20,5 @@ jobs:
       container-name: "kratos"
       use-charmcraftcache: false
       node-size: large
-      juju-channels: '["3.6/stable", "4.0/stable"]'
+      juju-channels: '["3.6/stable", "4/stable"]'
       filters: '["**", "!openspec/**", "!terraform/**"]'
