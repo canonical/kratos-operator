@@ -6,6 +6,7 @@ local claims = {
   identity: {
     traits: {
       [if 'email' in claims && claims.email_verified then 'email' else null]: claims.email,
+      [if 'email' in claims && claims.email_verified then 'email_verified' else null]: claims.email_verified,
       [if 'name' in claims then 'name' else null]: claims.name,
       [if 'given_name' in claims then 'given_name' else null]: claims.given_name,
       [if 'family_name' in claims then 'family_name' else null]: claims.family_name,
