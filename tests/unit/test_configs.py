@@ -5,6 +5,7 @@ import json
 from pathlib import Path
 from unittest.mock import MagicMock, create_autospec, patch
 
+import _jsonnet
 import httpx
 import pytest
 from charms.kratos_external_idp_integrator.v1.kratos_external_provider import BaseProvider
@@ -120,6 +121,26 @@ class TestClaimMappers:
         assert "microsoft" in mappers
         assert "default" in mappers
         assert len(mappers) == 2
+
+    @pytest.mark.parametrize(
+        "claims, expected",
+        [
+            (
+                {"email": "user@example.com", "email_verified": True},
+                {"email": "user@example.com", "email_verified": True},
+            ),
+            ({"email": "user@example.com", "email_verified": False}, {}),
+            ({"email": "user@example.com"}, {}),
+            ({"email_verified": True}, {}),
+        ],
+    )
+    def test_default_email_verification(self, claims: dict, expected: dict) -> None:
+        result = json.loads(
+            _jsonnet.evaluate_file(
+                "claim_mappers/default.jsonnet", ext_codes={"claims": json.dumps(claims)}
+            )
+        )
+        assert result["identity"]["traits"] == expected
 
 
 class TestBaseConfigMap:

@@ -36,6 +36,7 @@ lint = [
 ]
 unit = [
     "coverage[toml]",
+    "jsonnet>=0.22.0",
     "ops[testing]",
     "pytest",
     "pytest-mock",
