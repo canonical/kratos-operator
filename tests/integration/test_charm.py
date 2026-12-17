@@ -17,6 +17,7 @@ from integration.constants import (
     CA_APP,
     DB_APP,
     IDENTITY_SCHEMA,
+    ISTIO_BASE,
     ISTIO_CHANNEL,
     ISTIO_INGRESS_K8S_CHARM,
     ISTIO_INTERNAL_APP,
@@ -73,6 +74,7 @@ def test_build_and_deploy(juju: jubilant.Juju, local_charm: Path) -> None:
         ISTIO_K8S_CHARM,
         app=ISTIO_K8S_APP,
         channel=ISTIO_CHANNEL,
+        base=ISTIO_BASE,
         trust=True,
     )
     # The gateways need the CRDs that the control plane installs.
@@ -82,12 +84,14 @@ def test_build_and_deploy(juju: jubilant.Juju, local_charm: Path) -> None:
         ISTIO_INGRESS_K8S_CHARM,
         app=ISTIO_PUBLIC_APP,
         channel=ISTIO_CHANNEL,
+        base=ISTIO_BASE,
         trust=True,
     )
     juju.deploy(
         ISTIO_INGRESS_K8S_CHARM,
         app=ISTIO_INTERNAL_APP,
         channel=ISTIO_CHANNEL,
+        base=ISTIO_BASE,
         trust=True,
     )
 
