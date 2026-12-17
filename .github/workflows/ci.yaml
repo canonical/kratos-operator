@@ -23,4 +23,6 @@ jobs:
     with:
       container-name: "kratos"
       use-charmcraftcache: false
+      # The Istio 1.31 charms run Python 3.14, which needs a CA with key usage (MicroK8s 1.34+).
+      k8s-channel: "1.35-strict/stable"
       node-size: large
