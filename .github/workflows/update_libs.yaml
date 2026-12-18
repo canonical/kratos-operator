@@ -7,7 +7,7 @@ on:
 jobs:
   update-charm-libs:
     name: Update Charm Libraries
-    uses: canonical/identity-team/.github/workflows/charm-libs-update.yaml@4d022e894bfadee17a1ffe3baef6b9ca5cbb851b # v1.24.0
+    uses: canonical/identity-team/.github/workflows/charm-libs-update.yaml@9c84b05b75b4234e526f08aacd1cca3a77b7fa2c # v1.25.0
     secrets:
       CHARMCRAFT_CREDENTIALS: ${{ secrets.CHARMCRAFT_CREDENTIALS }}
       PAT_TOKEN: ${{ secrets.PAT_TOKEN }}
