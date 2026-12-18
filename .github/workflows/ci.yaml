@@ -15,7 +15,7 @@ on:
 jobs:
   tests:
     name: CI
-    uses: canonical/identity-team/.github/workflows/charm-pull-request.yaml@4d022e894bfadee17a1ffe3baef6b9ca5cbb851b # v1.24.0
+    uses: canonical/identity-team/.github/workflows/charm-pull-request.yaml@9c84b05b75b4234e526f08aacd1cca3a77b7fa2c # v1.25.0
     with:
       container-name: "kratos"
       use-charmcraftcache: false
