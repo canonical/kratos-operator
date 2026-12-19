@@ -1,5 +1,19 @@
 # Changelog
 
+## [2.5.1](https://github.com/canonical/kratos-operator/compare/v2.5.0...v2.5.1) (2026-12-19)
+
+
+### Bug Fixes
+
+* **deps:** update dependency bcrypt to v5.1.0 ([62d4e40](https://github.com/canonical/kratos-operator/commit/62d4e40716148ed6aef9e68c1d558ff1c74417dc))
+* **deps:** update dependency bcrypt to v5.1.0 ([#818](https://github.com/canonical/kratos-operator/issues/818)) ([1b8bbb7](https://github.com/canonical/kratos-operator/commit/1b8bbb78d17927543e52de16247bd7f595816685))
+* **deps:** update dependency ops to v3.10.1 ([f0e734f](https://github.com/canonical/kratos-operator/commit/f0e734fa0eccc249a227536bd1d22bcf5b5c2d32))
+* **deps:** update dependency ops to v3.10.1 ([#823](https://github.com/canonical/kratos-operator/issues/823)) ([df77a2f](https://github.com/canonical/kratos-operator/commit/df77a2f7212dede9255a0450caddc861c5e513b7))
+* **deps:** update dependency ops to v3.11.0 ([ba51a22](https://github.com/canonical/kratos-operator/commit/ba51a221cb236ecb3928f330922d5c6f9796fab4))
+* **deps:** update dependency pyyaml to v6.0.5 ([3f29d35](https://github.com/canonical/kratos-operator/commit/3f29d3509ea8bc8bcec0fd6fc32f23d7f1a303e5))
+* **deps:** update dependency pyyaml to v6.0.5 ([#833](https://github.com/canonical/kratos-operator/issues/833)) ([5d377b3](https://github.com/canonical/kratos-operator/commit/5d377b345d69256cf3cca73102d5876a1da72498))
+* update charm dependent libs ([7c71df1](https://github.com/canonical/kratos-operator/commit/7c71df10565c5057a665f403aa3a7b685f17ec1b))
+
 ## [2.5.0](https://github.com/canonical/kratos-operator/compare/v2.4.2...v2.5.0) (2026-11-26)
 
 
