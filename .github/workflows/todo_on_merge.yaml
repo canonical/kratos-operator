@@ -15,6 +15,6 @@ jobs:
           fetch-depth: 0
 
       - name: TODOs to Issues
-        uses: alstr/todo-to-issue-action@37bb7b56e58569ef273b60678048030a7f0c261a # v5
+        uses: alstr/todo-to-issue-action@b099e8a0fad177c640ba0dddff790b21e18e1fbe # v5
         with:
           IGNORE: "lib/charms/(?!kratos/).*"
